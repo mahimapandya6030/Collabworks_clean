@@ -24,7 +24,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 import os
 
-SECRET_KEY = os.environ.get("SECRET_KEY")
+SECRET_KEY = 'django-insecure-(^_9r*v*p!ly^6c-_mo589143&sj9e10b!(a56i1c#52j=3az$'
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
