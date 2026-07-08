@@ -21,7 +21,7 @@ from django.core.paginator import Paginator
 @login_required
 def create_project(request):
     print("METHOD:", request.method)
-    if request.user.role.strip().lower() not in ['CLUB', 'FACULTY']:
+    if request.user.role.strip().lower() not in ['club', 'faculty']:
         messages.error(request, "Access denied. Only faculty or club  can create projects.")
         return redirect('core:home')
     
@@ -112,7 +112,7 @@ def project_list(request):
     })
     
     
-def project_detail(request, project_id):
+def project_detail(request, project_id):    
     project = get_object_or_404(Project, id=project_id)
     student_profile = None
     application = None
@@ -125,13 +125,27 @@ def project_detail(request, project_id):
                 project=project,
                 student=student_profile
             ).first()
-            
-    
+            print("Application:", application)
+
+       
+
+    print("Application:", application)
     
     accepted_students = projectapplication.objects.filter(
         project=project,
         status='ACCEPTED'
     )       
+    
+    
+    print("All applications:")
+    for app in projectapplication.objects.all():
+        print(
+            app.id,
+            app.project.id,
+            app.student.id,
+            app.status
+        )
+
 
     return render(request, 'projects/project_detail.html', {
         'project': project,
@@ -232,15 +246,29 @@ def my_applications(request):
     return render(request, 'projects/student_dashboard.html', context)
     
 def all_applications(request):
+    org_pro = OrganizationProfile.objects.get(user=request.user)
+
+    project = Project.objects.filter(created_by=org_pro)
+    
     projects = Project.objects.all()
     project_filter = ProjectFilter(request.GET, queryset=projects)
     student_profile = StudentProfile.objects.filter(user=request.user).first()
 
-    applications = projectapplication.objects.filter(student=student_profile,
-                                                     status='COMPLETED').select_related('project').order_by('-applied_at')
+    # applications = projectapplication.objects.filter(student=student_profile,
+    #                                                  ).select_related('project').order_by('-applied_at')
 
+    applications = projectapplication.objects.filter(
+    project__created_by=org_pro
+)
+    
+    print("Applications count:", applications.count())
 
+    for app in applications:
+        print(app.id, app.project.title, app.student.user.username)    
+    
+    
     return render(request, 'projects/all_applications.html', {
+        'project': project,
         'projects': projects,
         'project_filter':project_filter,
         'student_profile':student_profile,
@@ -255,8 +283,8 @@ def all_applications(request):
 def application_status(request, app_id, action):
     application = get_object_or_404(projectapplication, id=app_id)
     
-    if request.user != application.project.created_by:
-        messages.error(request, "not allowed")
+    # if request.user != application.project.created_by:
+    #     messages.error(request, "not allowed")
         
     
     if action == 'accept':

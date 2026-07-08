@@ -848,8 +848,8 @@
                 <p class="page-subtitle">Update your profile information to showcase your skills and experience</p>
             </div>
             <a href="{% url 'accounts:profile' %}" class="back-link" style="color: rgb(10, 10, 242);">
-                    <i class="fas fa-arrow-left"></i> Back to Profile
-                </a>
+                <i class="fas fa-arrow-left"></i> Back to Profile
+            </a>
         </div>
 
         <!-- Progress Indicator -->
@@ -1136,13 +1136,7 @@
                                     </div>
                                 </div>
 
-                                <!-- <div class="form-group">
-                                    <label for="portfolio" class="form-label">Personal Website/Portfolio</label>
-                                    <input type="url" id="portfolio" class="form-input"
-                                        placeholder="https://your-portfolio.com" value="https://alexjohnson.dev">
-                                </div>
 
-                                 -->
                             </div>
                         </div>
                     </div>
@@ -1164,144 +1158,142 @@
         </div>
         {% endif %}
 
-         {% if request.user.role|lower == 'club' or request.user.role|lower == 'faculty' %}
-            <div class="form-content">
-                <form method="POST" enctype="multipart/form-data">
-                    {% csrf_token %}
+        {% if request.user.role|lower == 'club' or request.user.role|lower == 'faculty' %}
+        <div class="form-content">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
 
-                    <!-- Basic Information Tab -->
-                    <div id="basic-tab" class="tab-content active">
-                        <div class="form-section">
-                            <h3 class="form-section-title">
-                                <i class="fas fa-user"></i>
-                                Personal Information
-                            </h3>
+                <!-- Basic Information Tab -->
+                <div id="basic-tab" class="tab-content active">
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-user"></i>
+                            Personal Information
+                        </h3>
 
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="name" class="form-label">
-                                        Full Name <span>*</span>
-                                    </label>
-                                    <input type="text" name="name" class="form-input" placeholder="Enter your full name"
-                                        value="{{ org_profile.user }}">
-                                    <div class="form-help">Your name as you want it to appear on your profile</div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="email" class="form-label">
-                                        Email Address <span>*</span>
-                                    </label>
-                                    <input type="email" name="email" class="form-input" placeholder="Enter your email"
-                                        value="{{org_profile.email}}">
-                                    <div class="form-help">This email will be used for notifications</div>
-                                </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name" class="form-label">
+                                    Full Name <span>*</span>
+                                </label>
+                                <input type="text" name="name" class="form-input" placeholder="Enter your full name"
+                                    value="{{ org_profile.user }}">
+                                <div class="form-help">Your name as you want it to appear on your profile</div>
                             </div>
-
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="phone" class="form-label">Phone Number</label>
-                                    <input type="tel" name="phone_num" class="form-input"
-                                        placeholder="Enter your phone number" value="{{ org_profile.phone_num }}">
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="location" class="form-label">Location</label>
-                                    <input type="text" name="location" id="location" class="form-input"
-                                        placeholder="City, Country" value="{{ org_profile.location }}">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-section">
-                            <h3 class="form-section-title">
-                                <i class="fas fa-briefcase"></i>
-                                Professional Information
-                            </h3>
 
                             <div class="form-group">
-                                <label for="description" class="form-label">Professional Description</label>
-                                <textarea id="description" name="description" class="form-textarea"
-                                    placeholder="Briefly describe your professional background and interests">{{org_profile.description}}</textarea>
-                                <div class="form-help">This will appear at the top of your profile</div>
+                                <label for="email" class="form-label">
+                                    Email Address <span>*</span>
+                                </label>
+                                <input type="email" name="email" class="form-input" placeholder="Enter your email"
+                                    value="{{org_profile.email}}">
+                                <div class="form-help">This email will be used for notifications</div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" name="phone_num" class="form-input"
+                                    placeholder="Enter your phone number" value="{{ org_profile.phone_num }}">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" name="location" id="location" class="form-input"
+                                    placeholder="City, Country" value="{{ org_profile.location }}">
                             </div>
                         </div>
                     </div>
 
-                    <!-- Academic Details Tab -->
-                    <div id="academic-tab" class="tab-content">
-                        <div class="form-section">
-                            <h3 class="form-section-title">
-                                <i class="fas fa-university"></i>
-                                College Information
-                            </h3>
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-briefcase"></i>
+                            Professional Information
+                        </h3>
 
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="college" class="form-label">
-                                        College/University <span>*</span>
-                                    </label>
-                                    <input type="text" id="college" name="college" class="form-input"
-                                        placeholder="Enter your college/university name"
-                                        value="{{ org_profile.college }}">
-                                </div>
+                        <div class="form-group">
+                            <label for="description" class="form-label">Professional Description</label>
+                            <textarea id="description" name="description" class="form-textarea"
+                                placeholder="Briefly describe your professional background and interests">{{org_profile.description}}</textarea>
+                            <div class="form-help">This will appear at the top of your profile</div>
+                        </div>
+                    </div>
+                </div>
 
-                                <div class="form-group">
-                                    <label for="department" class="form-label">
-                                        Department <span>*</span>
-                                    </label>
-                                    <input type="text" id="department" name="department" class="form-input"
-                                        placeholder="Enter your department" value="{{ org_profile.department }}">
-                                </div>
+                <!-- Academic Details Tab -->
+                <div id="academic-tab" class="tab-content">
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-university"></i>
+                            College Information
+                        </h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="college" class="form-label">
+                                    College/University <span>*</span>
+                                </label>
+                                <input type="text" id="college" name="college" class="form-input"
+                                    placeholder="Enter your college/university name" value="{{ org_profile.college }}">
                             </div>
 
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="branch" class="form-label">
-                                        Branch/Specialization <span>*</span>
-                                    </label>
-                                    <input type="text" id="branch" name="branch" class="form-input"
-                                        placeholder="Enter your branch or specialization"
-                                        value="{{ org_profile.branch }}">
-                                </div>
-
-                               
+                            <div class="form-group">
+                                <label for="department" class="form-label">
+                                    Department <span>*</span>
+                                </label>
+                                <input type="text" id="department" name="department" class="form-input"
+                                    placeholder="Enter your department" value="{{ org_profile.department }}">
                             </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="branch" class="form-label">
+                                    Branch/Specialization <span>*</span>
+                                </label>
+                                <input type="text" id="branch" name="branch" class="form-input"
+                                    placeholder="Enter your branch or specialization" value="{{ org_profile.branch }}">
+                            </div>
+
 
                         </div>
 
-                        
                     </div>
-                    
 
-                    <!-- Social Links Tab -->
-                    <div id="social-tab" class="tab-content">
-                        <div class="form-section">
-                            <h3 class="form-section-title">
-                                <i class="fas fa-share-alt"></i>
-                                Social & Professional Links
-                            </h3>
 
-                            <div class="social-links-grid">
-                                <div class="form-group">
-                                    <label for="github" class="form-label">GitHub</label>
-                                    <div class="social-input-group">
-                                        <div class="social-prefix">github.com/</div>
-                                        <input type="text" name="github" id="github" class="social-input"
-                                            placeholder="username" value="{{ org_profile.github }}">
-                                    </div>
+                </div>
 
+
+                <!-- Social Links Tab -->
+                <div id="social-tab" class="tab-content">
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-share-alt"></i>
+                            Social & Professional Links
+                        </h3>
+
+                        <div class="social-links-grid">
+                            <div class="form-group">
+                                <label for="github" class="form-label">GitHub</label>
+                                <div class="social-input-group">
+                                    <div class="social-prefix">github.com/</div>
+                                    <input type="text" name="github" id="github" class="social-input"
+                                        placeholder="username" value="{{ org_profile.github }}">
                                 </div>
 
-                                <div class="form-group">
-                                    <label for="linkedin" class="form-label">LinkedIn</label>
-                                    <div class="social-input-group">
-                                        <div class="social-prefix">linkedin.com/in/</div>
-                                        <input type="text" name="linkedin" id="linkedin" class="social-input"
-                                            placeholder="profile-id" value="{{ org_profile.linkedin }}">
-                                    </div>
-                                </div>
+                            </div>
 
-                                <!-- <div class="form-group">
+                            <div class="form-group">
+                                <label for="linkedin" class="form-label">LinkedIn</label>
+                                <div class="social-input-group">
+                                    <div class="social-prefix">linkedin.com/in/</div>
+                                    <input type="text" name="linkedin" id="linkedin" class="social-input"
+                                        placeholder="profile-id" value="{{ org_profile.linkedin }}">
+                                </div>
+                            </div>
+
+                            <!-- <div class="form-group">
                                     <label for="portfolio" class="form-label">Personal Website/Portfolio</label>
                                     <input type="url" id="portfolio" class="form-input"
                                         placeholder="https://your-portfolio.com" value="https://alexjohnson.dev">
@@ -1315,26 +1307,26 @@
                                             value="alexjohnson">
                                     </div>
                                 </div> -->
-                            </div>
                         </div>
                     </div>
+                </div>
 
-            </div>
-
-
-            <!-- Form Actions -->
-            <div class="form-actions">
-                <button type="button" class="cancel-btn" onclick="cancelEdit()">
-                    Cancel
-                </button>
-                <button type="submit" class="save-btn">
-                    <i class="fas fa-save"></i>
-                    Save Changes
-                </button>
-            </div>
-            </form>
         </div>
-        {% endif %}
+
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button type="button" class="cancel-btn" onclick="cancelEdit()">
+                Cancel
+            </button>
+            <button type="submit" class="save-btn">
+                <i class="fas fa-save"></i>
+                Save Changes
+            </button>
+        </div>
+        </form>
+    </div>
+    {% endif %}
     </div>
 
 

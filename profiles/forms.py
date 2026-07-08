@@ -16,6 +16,8 @@ class StudentProfileForm(forms.ModelForm):
             'email',
             'phone_num',
             'location',
+            'github',
+            'linkedin',
         ]
 
         

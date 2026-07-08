@@ -693,11 +693,11 @@
                     <div class="form-group">
                         <label for="projectStatus">Project Status</label>
                         <select name="status" class="form-control">
-                            <option value="ACCEPTED" {% if project.status == "ACCEPTED" %}selected{% endif %}>Active
+                            <option value="ONGOING" {% if project.status == "ONGOING" %}selected{% endif %}>Ongoing
                             </option>
                             <option value="COMPLETED" {% if project.status == "COMPLETED" %}selected{% endif %}>Completed
                             </option>
-                            <option value="PENDING" {% if project.status == "PENDING" %}selected{% endif %}>On Hold
+                            <option value="PENDING" {% if project.status == "PENDING" %}selected{% endif %}>Pending
                             </option>
                         </select>
 

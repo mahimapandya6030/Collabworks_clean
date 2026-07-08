@@ -101,8 +101,24 @@ def profile_view(request):
     elif role in ['club', 'faculty']:
         org_profile, created = OrganizationProfile.objects.get_or_create(user=request.user)
 
-        projects = org_profile.pros.all()
+        # projects = org_profile.pros.all()
+        projects = Project.objects.filter(created_by=org_profile)
 
+    print("Logged in user:", request.user.username)
+    print("Organization:", org_profile)
+    print("Projects:", list(org_profile.pros.all()))
+    print("Logged in user:", request.user.username)
+    print("Organization ID:", org_profile.id)
+    print("Organization Name:", org_profile.name)
+
+    for p in Project.objects.all():
+        print(
+            f"Project: {p.title} | "
+            f"Owner ID: {p.created_by.id} | "
+            f"Owner: {p.created_by.name}"
+        )
+    
+    
     return render(request, 'accounts/my_profile.html', {
         'student_profile': student_profile,
         'org_profile': org_profile,
@@ -260,7 +276,9 @@ def user_profile_view(request, username):
         org_profile = OrganizationProfile.objects.filter(user=user_obj).first()
 
         if org_profile:
-            projects = org_profile.pros.all()
+            # projects = org_profile.pros.all()
+            projects = Project.objects.filter(created_by=org_profile)
+
 
     print("final student_profile:", student_profile)
     print("final org_profile:", org_profile)

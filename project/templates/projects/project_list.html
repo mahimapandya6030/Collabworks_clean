@@ -283,7 +283,7 @@
                 <a href="#" class="active">Discover</a>
                 <a href="{% url 'all_applications' %}">My Projects</a>
 
-                {% if request.user.role|lower != 'student' %}
+                {% if request.user.role|lower == 'club' or  request.user.role|lower == 'faculty' %}
                 <a href="{% url 'create_project' %}">Create Project</a>
                 {% endif %}
 
@@ -368,6 +368,8 @@
                                 SPOTS</span></div>
                         <a class="btn" href="{% url 'project_detail' project.id %}">Details →</a>
                     </div>
+                    {{ project.created_by.name }}
+                    {{ project.created_by.user.username }}
                 </div>
                 {% endfor %}
             </div>

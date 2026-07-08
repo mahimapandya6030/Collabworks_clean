@@ -76,7 +76,7 @@
       margin-bottom: 40px;
       font-weight: 500;
     }
-    
+
     .sidebar-nav-menu {
       list-style: none;
       margin-bottom: 40px;
@@ -155,7 +155,7 @@
     }
 
     .main-content {
-      top:0;
+      top: 0;
       padding: 32px;
       margin-left: 260px;
       overflow-y: auto;
@@ -637,11 +637,12 @@
         font-size: 20px;
       }
     }
+
     .profile-section {
-                margin-bottom: 20px;
-                padding-top: 0;
-                border-top: none;
-            }
+      margin-bottom: 20px;
+      padding-top: 0;
+      border-top: none;
+    }
   </style>
   {% endblock %}
 </head>
@@ -680,10 +681,10 @@
         {% endif %}
       </div>
       <div class="profile-section">
-                <a href="{% url 'accounts:logout' %}" class="nav-menu a">
-                    <i class="fas fa-sign-out-alt"></i> Logout
-                </a>
-            </div>
+        <a href="{% url 'accounts:logout' %}" class="nav-menu a">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
 
       <div class="user">
         <div class="avatar">{{ request.user.username|slice:":1"|upper }}</div>
@@ -694,13 +695,19 @@
       </div>
     </div>
 
-      <main class="main-content">
+    <main class="main-content">
       <div class="header">
         <h1 class="page-title">My Project</h1>
       </div>
 
       <div class="project-header">
         <h1 class="project-title">{{project.title}}</h1>
+
+        <span
+          style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:#dcfce7; color:#15803d; border-radius:20px; font-weight:600; font-size:14px;">
+          <i class="fas fa-check"></i>
+          {{ project.status|title }}
+        </span>
 
         <h2 class="section-title">Description</h2>
         <div class="description-box">
@@ -717,7 +724,7 @@
         </div>
 
         <div class="info-grid">
-         
+
 
           <div class="info-card">
             <h3 class="info-card-title"><i class="fas fa-tools"></i> Skills Needed</h3>
@@ -745,37 +752,40 @@
 
         <div class="divider"></div>
 
-       
+
       </div>
-    </main>  
-    
+    </main>
+
 
     <aside class="sidebar-right">
+
       <div class="join-header">
-      {% if request.user.is_authenticated and request.user.role|lower == 'student' %}
-              <h2 class="join-title">Join This Project</h2>
-      </div>
-      {% if application %}
-      <button class="join-btn" disabled style="background:#6c757d;">
-        <i class="fas fa-check"></i> {{application.status|title}}
-      </button>
+        {% if request.user.is_authenticated and request.user.role|lower == 'student' %}
 
-      {% elif team_count >= project.total_spots %}
-      <button class="join-btn" style="background:#6c757d;" disabled>
-        Project Full
-      </button>
+        <h2 class="join-title">Join This Project</h2>
 
-      {% else %}
-      <form method="POST" action="{% url 'apply_project' project.id %}">
-        {% csrf_token %}
-
-        <button type="submit" class="join-btn">
-          <i class="fas fa-user-plus"></i> Join Project
+        {% if application %}
+        <button class="join-btn" disabled style="background:#0d4b82;">
+          <i class="fas fa-check"></i> {{project.status|title}}
         </button>
 
-      </form>
-      {% endif %}
+        {% elif team_count >= project.total_spots %}
+        <button class="join-btn" style="background:#6c757d;" disabled>
+          Project Full
+        </button>
 
+        {% else %}
+        <form method="POST" action="{% url 'apply_project' project.id %}">
+          {% csrf_token %}
+      </div>
+
+      <button type="submit" class="join-btn">
+        <i class="fas fa-user-plus"></i> Join Project
+      </button>
+
+      </form>
+
+      {% endif %}
       {% endif %}
 
       <div class="team-section">
@@ -808,15 +818,15 @@
       <div class="team-section">
         <h3 class="team-title">Project Owner</h3>
         <div class="team-member">
-          <div class="member-avatar">{{ request.user.username|slice:":1"|upper }}</div>
+          <div class="member-avatar">{{ project.created_by.name|slice:":1"|upper }}</div>
           <div class="member-info">
-            <h4>{{ project.created_by.user}}</h4>
+            <h4>{{ project.created_by.name}}</h4>
             <p>Project Lead</p>
-           
+
           </div>
         </div>
-     
-<button class="btn-primary" onclick="window.location.href=this.dataset.url"
+
+        <button class="btn-primary" onclick="window.location.href=this.dataset.url"
           data-url="{% url 'accounts:user_profile' project.created_by.user.username %}">
           View Profile
         </button>
@@ -835,7 +845,7 @@
           {% if accepted_students != project.team_size %}
           <p style="color: #6c757d; font-size: 14px; margin-top: 5px;">This project is currently accepting new team
             members.</p>
-            {% endif %}
+          {% endif %}
 
 
         </div>
@@ -848,6 +858,8 @@
         </button>
         {% endif %}
       </div>
+
+
     </aside>
 
   </div>

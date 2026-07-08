@@ -13,7 +13,7 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', system-ui, sans-serif;
         }
-     
+
 
         body {
             background-color: #f8fafc;
@@ -515,16 +515,16 @@
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </a></li>
         </ul>
-         
+
 
         <div class="profile-section">
             <div class="profile">
                 <div class="profile-img">{{ request.user.username|slice:":2"|upper }}</div>
                 <div class="profile-name">{{request.user.username}}</div>
             </div>
-            
+
         </div>
-        
+
     </aside>
 
     <div class="main-content">
@@ -573,7 +573,7 @@
                         <div class="data-item">
                             <div class="data-label">Bio</div>
                             <div class="data-value empty">{{ student_profile.bio|truncatewords:25|default:"No bio yet"}}
-                                </div>
+                            </div>
                         </div>
 
                         <div class="data-item">
@@ -610,15 +610,21 @@
                         <div class="data-item">
                             <div class="data-label">Portfolio URL</div>
                             <div class="data-value">
-                                <a href="{% url 'profiles:portfolio' request.user.username  %}" class="url-link">{{request.user.username}}  Portfolio</a>
+                                <a href="{% url 'profiles:portfolio' request.user.username  %}"
+                                    class="url-link">{{request.user.username}} Portfolio</a>
                             </div>
                         </div>
 
                         <div class="data-item">
                             <div class="data-label">LinkedIn URL</div>
-                            <div class="data-value">
-                                <a href="#" class="url-link empty">Not set</a>
-                            </div>
+                            {% if student_profile.linkedin %}
+                            <a href="{{ student_profile.linkedin }}" target="_blank">
+                                {{ student_profile.linkedin }}
+                            </a>
+                            {% else %}
+                            <p>No LinkedIn profile added.</p>
+                            {% endif %}
+
                         </div>
 
                         <div class="data-item">
@@ -762,8 +768,7 @@
                 </div>
                 {% endif%}
                 <div class="right-column">
-                    {% if user.role != 'student' and org_profile %}
-
+                    {% if request.user.role|lower != 'student' and org_profile %}
                     <div class="section">
                         <div class="section-title">
                             <h2>Portfolio</h2>
@@ -809,6 +814,12 @@
                     <p>No profile found. Please complete signup.</p>
                 </div>
                 {% endif %}
+
+
+
+
+
+
 
             </div>
 
